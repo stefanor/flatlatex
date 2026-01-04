@@ -113,7 +113,7 @@ def test_replicated_in_the_same_dict():
     def toobj(x):
         if type(x) is ast.Tuple:
             return tuple(toobj(v) for v in x.elts)
-        return x.s
+        return x.value
 
     for seg in data_ast.body:
         if type(seg) is ast.Assign:
